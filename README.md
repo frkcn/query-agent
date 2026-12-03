@@ -87,3 +87,7 @@ pnpm --filter @qa/<pkg> test    # one package
 pnpm e2e                        # Playwright against the dev stack
 pnpm check                      # Biome lint/format + tsc for every package
 ```
+
+## License
+
+[MIT](LICENSE)
