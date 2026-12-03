@@ -1,0 +1,21 @@
+{
+  "name": "@qa/events",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p .",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@opentelemetry/api": "^1.10.0",
+    "@qa/contracts": "workspace:*",
+    "@qa/db": "workspace:*",
+    "bullmq": "^6.4.0",
+    "drizzle-orm": "^0.45.4",
+    "ioredis": "^5.11.1"
+  }
+}

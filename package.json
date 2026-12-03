@@ -1,0 +1,38 @@
+{
+  "name": "queryagent",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.11.0",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter \"./apps/*\" dev",
+    "check": "biome check . && pnpm -r --if-present typecheck",
+    "format": "biome check --write .",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "test": "vitest run",
+    "infra:up": "docker compose up -d --wait",
+    "infra:down": "docker compose down",
+    "db:migrate": "pnpm --filter @qa/db migrate",
+    "db:migrate:test": "pnpm --filter @qa/db migrate:test",
+    "db:generate": "pnpm --filter @qa/db generate",
+    "db:seed": "pnpm --filter @qa/api seed",
+    "e2e": "pnpm --filter @qa/web e2e",
+    "dev:worker2": "WORKER_HEALTH_PORT=3201 pnpm --filter @qa/worker start",
+    "demo:kill-worker": "pnpm --filter @qa/scripts kill-worker",
+    "demo:reset": "pnpm --filter @qa/scripts reset"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.2",
+    "@types/node": "^22.19.0",
+    "tsx": "^4.23.15",
+    "typescript": "~6.0.3",
+    "vitest": "^5.0.5"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  }
+}

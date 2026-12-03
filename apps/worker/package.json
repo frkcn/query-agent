@@ -1,0 +1,32 @@
+{
+  "name": "@qa/worker",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch --env-file-if-exists=../../.env --import ./src/instrument.ts src/main.ts",
+    "start": "tsx --env-file-if-exists=../../.env --import ./src/instrument.ts src/main.ts",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@opentelemetry/api": "^1.10.0",
+    "@opentelemetry/instrumentation": "^0.300.0",
+    "@qa/contracts": "workspace:*",
+    "@qa/db": "workspace:*",
+    "@qa/events": "workspace:*",
+    "@qa/obs": "workspace:*",
+    "@qa/tool-gateway": "workspace:*",
+    "bullmq": "^6.4.0",
+    "drizzle-orm": "^0.45.4",
+    "eventsource-parser": "^4.1.2",
+    "ioredis": "^5.11.1",
+    "zod": "^4.6.7"
+  },
+  "exports": {
+    "./process-run": "./src/process-run.ts",
+    "./reaper": "./src/reaper.ts",
+    "./tools": "./src/tools.ts",
+    "./config": "./src/config.ts",
+    "./gateway-tools": "./src/gateway-tools.ts"
+  }
+}

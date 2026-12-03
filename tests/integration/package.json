@@ -1,0 +1,27 @@
+{
+  "name": "@qa/integration",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -p .",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@opentelemetry/api": "^1.10.0",
+    "@qa/api": "workspace:*",
+    "@qa/contracts": "workspace:*",
+    "@qa/db": "workspace:*",
+    "@qa/events": "workspace:*",
+    "@qa/obs": "workspace:*",
+    "@qa/tool-gateway": "workspace:*",
+    "@qa/worker": "workspace:*",
+    "bullmq": "^6.4.0",
+    "drizzle-orm": "^0.45.4",
+    "eventsource-parser": "^4.1.2",
+    "ioredis": "^5.11.1"
+  },
+  "devDependencies": {
+    "@qa/agent-mock": "workspace:*"
+  }
+}

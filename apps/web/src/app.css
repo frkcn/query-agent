@@ -1,0 +1,155 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "katex/dist/katex.min.css";
+@import "streamdown/styles.css";
+
+/* Tailwind must scan streamdown and its plugins for the classes they render. */
+@source "../node_modules/streamdown/dist/*.js";
+@source "../node_modules/@streamdown/code/dist/*.js";
+@source "../node_modules/@streamdown/mermaid/dist/*.js";
+@source "../node_modules/@streamdown/math/dist/*.js";
+@source "../node_modules/@streamdown/cjk/dist/*.js";
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: #0a0a0a; /* sidebar, code blocks */
+  --color-surface: #111111; /* chat pane */
+  --color-raised: #161616; /* composer, dialogs */
+  --color-hover: #1a1a1a; /* hover, selected nav, menus */
+  --color-bubble: #1f1f1f; /* user message */
+  --color-line: #1f1f1f;
+  --color-line-strong: #2e2e2e;
+  --color-fg: #ededed;
+  --color-fg-2: #a1a1a1;
+  --color-fg-3: #858585;
+  --color-fg-4: #737373; /* placeholders, timers */
+  --color-fg-dim: #d4d4d4; /* sidebar rows, secondary titles */
+  --color-row: #171717; /* soft row hover */
+  --color-highlight: #222222; /* highlighted menu/option, chip border */
+  --color-control: #262626; /* tooltip, icon-button hover, control borders */
+  --color-line-focus: #3a3a3a; /* focused borders, status rings, scrollbar */
+  --color-line-bright: #4a4a4a; /* input focus, tree rail */
+  --color-accent: #e8a857; /* live, needs approval */
+  --color-ok: #6fcf97;
+  --color-danger: #eb7a7a;
+
+  /* Pigments of the sign-in watercolor (Watercolor.tsx), used for org marks. */
+  --color-paper: #f4efe5;
+  --color-wash-blue: #9eb8e0;
+  --color-wash-ochre: #f0b870;
+  --color-wash-rose: #e09e8f;
+  --color-wash-sage: #99b5a1;
+
+  --text-ui: 13px;
+  --text-ui--line-height: 20px;
+  --radius-composer: 20px;
+
+  --animate-shine: shine 2.2s linear infinite;
+  --animate-slide: slide 1.4s ease-in-out infinite;
+  @keyframes slide {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(300%);
+    }
+  }
+  @keyframes shine {
+    0% {
+      background-position: 120% 0;
+    }
+    100% {
+      background-position: -20% 0;
+    }
+  }
+}
+
+/* Live status text: a soft highlight sweeping across the label. */
+@utility shimmer {
+  background: linear-gradient(90deg, var(--color-fg-3) 40%, #f0f0f0 50%, var(--color-fg-3) 60%);
+  background-size: 250% 100%;
+  background-clip: text;
+  color: transparent;
+  animation: var(--animate-shine);
+}
+
+/* streamdown is styled with shadcn class names (border-border, bg-muted, …); point them at our tokens. */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-sidebar: var(--color-canvas);
+}
+
+/* shadcn-style variables streamdown's controls read, mapped onto our dark tokens. */
+:root {
+  color-scheme: dark;
+  --background: var(--color-surface);
+  --foreground: var(--color-fg);
+  --card: var(--color-raised);
+  --card-foreground: var(--color-fg);
+  --muted: var(--color-canvas);
+  --muted-foreground: var(--color-fg-3);
+  --border: var(--color-line);
+  --input: var(--color-line-strong);
+  --primary: var(--color-fg);
+  --primary-foreground: var(--color-canvas);
+  --radius: 0.625rem;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+body {
+  margin: 0;
+  background: var(--color-surface);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+:focus-visible {
+  outline: 2px solid var(--color-fg-4);
+  outline-offset: 2px;
+}
+/* Text fields show focus on their frame or caret, not with an outline. */
+textarea:focus-visible,
+input:focus-visible {
+  outline: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    /* biome-ignore lint/complexity/noImportantStyles: reduced motion must win over utilities */
+    animation-duration: 0.01ms !important;
+    /* biome-ignore lint/complexity/noImportantStyles: reduced motion must win over utilities */
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* A scroller whose scrollbar is invisible until the user scrolls (data-scrolling set from JS). */
+.scroll-autohide {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+  transition: scrollbar-color 0.3s;
+}
+.scroll-autohide[data-scrolling] {
+  scrollbar-color: var(--color-line-focus) transparent;
+}
+
+/* Neutral text selection: no browser blue on the near-black theme. */
+::selection {
+  background: var(--color-line-focus);
+  color: var(--color-white);
+}
